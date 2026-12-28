@@ -311,17 +311,17 @@
         <form id="loginForm" class="space-y-4">
           <div>
             <label for="accessCodeInput" class="block text-sm font-bold text-red-100 mb-2">كود الدخول (Access Code)</label>
-            <input id="accessCodeInput" type="text" autocomplete="off" placeholder="EGOTH27-A2B3C4" dir="ltr" class="w-full px-4 py-3.5 rounded-2xl bg-[#120609] border border-red-500/35 text-red-100 text-center font-bold tracking-widest uppercase placeholder:text-red-200/40 placeholder:tracking-normal focus:outline-none focus:ring-2 focus:ring-red-500/60 focus:border-red-400 transition" />
+            <input id="accessCodeInput" type="text" autocomplete="off" placeholder="EGOTH-252WLL" dir="ltr" class="w-full px-4 py-3.5 rounded-2xl bg-[#120609] border border-red-500/35 text-red-100 text-center font-bold tracking-widest uppercase placeholder:text-red-200/40 placeholder:tracking-normal focus:outline-none focus:ring-2 focus:ring-red-500/60 focus:border-red-400 transition" />
           </div>
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <button type="button" id="fillDemoCodeBtn" class="text-xs font-bold text-red-300 hover:underline cursor-pointer">تعبئة كود تجريبي (EGOTH27-A2B3C4)</button>
+            <button type="button" id="fillDemoCodeBtn" class="text-xs font-bold text-red-300 hover:underline cursor-pointer">تعبئة كود تجريبي (EGOTH-252WLL)</button>
             <span class="text-[11px] text-red-200/60">يتطلب اتصال بالإنترنت للتحقق</span>
           </div>
           <button id="loginSubmitBtn" type="submit" class="w-full py-3.5 px-6 rounded-2xl crimson-gradient text-white font-black text-base shadow-lg shadow-red-900/35 hover:brightness-110 active:scale-[0.99] transition cursor-pointer">تفعيل الكود ودخول المنصة</button>
         </form>
         <div id="authMessage" class="hidden mt-4 p-3 rounded-xl text-xs sm:text-sm font-bold text-center"></div>
         <div class="mt-6 pt-5 border-t border-red-900/50 text-center space-y-2.5">
-          <p class="text-xs text-red-100/80">تواصل مع مسؤول الدفعة للحصول على كود (<span class="text-red-300 font-bold">EGOTH27-XXXXXX</span>):</p>
+          <p class="text-xs text-red-100/80">تواصل مع مسؤول الدفعة للحصول على كود (<span class="text-red-300 font-bold">EGOTH-XXXXXX</span>):</p>
           <div class="flex flex-wrap items-center justify-center gap-2">
             <a href="https://wa.me/201279000655" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 text-xs font-extrabold transition">واتساب: 01279000655</a>
             <a href="tel:01279000655" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#120609] hover:bg-red-950 text-red-200 border border-red-500/35 text-xs font-extrabold transition">اتصال: 01279000655</a>
@@ -470,7 +470,7 @@
         </div>
         <ul class="list-disc pr-5 space-y-2">
           <li>40 سؤال اختيارات + 35 صح وخطأ + 25 مقالي/تطبيقي لكل مادة.</li>
-          <li>500 كود تفعيل بصيغة EGOTH27-XXXXXX مرتبطة بـ Firebase RTDB.</li>
+          <li>500 كود تفعيل بصيغة EGOTH-XXXXXX مرتبطة بـ Firebase RTDB.</li>
           <li>مراجعة الأخطاء وحفظ التقدم تلقائياً على جهازك.</li>
         </ul>
       </div>
@@ -486,28 +486,8 @@
     const FOREIGN_SUBJECTS = new Set(["tourism_english", "tourism_french", "tourism_german", "tourism_italian"]);
 
     // قائمة أكواد إيجوث — الفرقة الثانية (مع إمكانية إضافة أكواد مخصصة + 500 كود مولّد)
-    const EGOTH27_CODES = (() => {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      const list = [
-        "EGOTH27-A2B3C4",
-        "EGOTH27-AA1001"
-      ];
-      const seen = new Set(list);
-      let seed = 202799;
-      while (list.length < 500) {
-        seed = (seed * 1664525 + 1013904223) >>> 0;
-        let part = "";
-        let x = seed;
-        for (let i = 0; i < 6; i++) {
-          part += chars[x % chars.length];
-          x = Math.floor(x / chars.length) + (i * 11 + 5);
-        }
-        const code = `EGOTH27-${part}`;
-        if (!seen.has(code)) { seen.add(code); list.push(code); }
-      }
-      return list;
-    })();
-    const EGOTH27_CODES_SET = new Set(EGOTH27_CODES);
+    const EGOTH_CODES = ["EGOTH-252WLL", "EGOTH-2DQYCG", "EGOTH-2GHPKW", "EGOTH-2GY5W5", "EGOTH-2NFUPN", "EGOTH-2PKEFA", "EGOTH-2Q967S", "EGOTH-32F6SB", "EGOTH-35XTWT", "EGOTH-36M937", "EGOTH-36RJ53", "EGOTH-38BY5G", "EGOTH-39GVFN", "EGOTH-3AE3QF", "EGOTH-3AMGAB", "EGOTH-3DDTFH", "EGOTH-3EZU2J", "EGOTH-3G22PE", "EGOTH-3HCNDZ", "EGOTH-3KWR3K", "EGOTH-3MNYN2", "EGOTH-3MWTQQ", "EGOTH-3N36KN", "EGOTH-3PGGTQ", "EGOTH-3TMVB3", "EGOTH-3WA9A6", "EGOTH-3X9WQZ", "EGOTH-3Y4Q4R", "EGOTH-3ZYQJG", "EGOTH-4265BR", "EGOTH-43FG3E", "EGOTH-45V6F8", "EGOTH-46VV65", "EGOTH-48FVRM", "EGOTH-48GL43", "EGOTH-4AS8FN", "EGOTH-4B6ZT5", "EGOTH-4EG2G8", "EGOTH-4EPKLS", "EGOTH-4PZWHS", "EGOTH-4T63C9", "EGOTH-4WFG84", "EGOTH-4WZBVM", "EGOTH-52JYVX", "EGOTH-52NG9A", "EGOTH-53QCJ8", "EGOTH-55SEPG", "EGOTH-57UXT4", "EGOTH-5D3LZ6", "EGOTH-5ESUBM", "EGOTH-5H3GYG", "EGOTH-5HQ22Y", "EGOTH-5HWM6T", "EGOTH-5LAP7F", "EGOTH-5NPEQD", "EGOTH-5RTG2B", "EGOTH-5SV4T5", "EGOTH-5TDC8J", "EGOTH-5U5HB9", "EGOTH-5VFAFL", "EGOTH-5YN9KL", "EGOTH-63NZQN", "EGOTH-64PUXK", "EGOTH-65ABSA", "EGOTH-69S8E3", "EGOTH-6BYB59", "EGOTH-6FW3SW", "EGOTH-6JRHS4", "EGOTH-6K4K8J", "EGOTH-6SG28A", "EGOTH-6SM3V8", "EGOTH-6TCHG6", "EGOTH-6TWRRT", "EGOTH-6VUVLP", "EGOTH-72FCFX", "EGOTH-738GU4", "EGOTH-754EGJ", "EGOTH-765CJ6", "EGOTH-7AD52Y", "EGOTH-7BPXKM", "EGOTH-7DCTAH", "EGOTH-7DHD23", "EGOTH-7F7UCA", "EGOTH-7GQMTT", "EGOTH-7KN5UG", "EGOTH-7PVVGV", "EGOTH-7QQXG2", "EGOTH-7RY2BW", "EGOTH-7STB47", "EGOTH-7U9T9U", "EGOTH-7XMBAQ", "EGOTH-7Y2WSL", "EGOTH-7Z8JG3", "EGOTH-825QLU", "EGOTH-82WD8Q", "EGOTH-869SS5", "EGOTH-86GVDG", "EGOTH-87SYG3", "EGOTH-896MCK", "EGOTH-89XD3L", "EGOTH-8AC8KW", "EGOTH-8AU3Q9", "EGOTH-8BLB9C", "EGOTH-8H2GYE", "EGOTH-8HUPW5", "EGOTH-8RBZ2E", "EGOTH-8SQRLY", "EGOTH-8SSTYJ", "EGOTH-8UALVK", "EGOTH-8VQREX", "EGOTH-99Z3E2", "EGOTH-99ZFSB", "EGOTH-9AAFKK", "EGOTH-9AR4Y3", "EGOTH-9B9M7T", "EGOTH-9BRYYT", "EGOTH-9JUYG2", "EGOTH-9JXJ5Q", "EGOTH-9LNTTJ", "EGOTH-9N7YBW", "EGOTH-9NE2LP", "EGOTH-9V6PGE", "EGOTH-A4G9DX", "EGOTH-AD2FCK", "EGOTH-AFZUQ6", "EGOTH-AHH27P", "EGOTH-AK25ZK", "EGOTH-ANPGBQ", "EGOTH-APHC3V", "EGOTH-AWWSS4", "EGOTH-AYJWUE", "EGOTH-B43MNU", "EGOTH-B6M77X", "EGOTH-B6NN2H", "EGOTH-B9WB8R", "EGOTH-BBHTAF", "EGOTH-BBJH65", "EGOTH-BBNCQ5", "EGOTH-BFTDPA", "EGOTH-BFTP34", "EGOTH-BGNFUJ", "EGOTH-BH8EZG", "EGOTH-BZDK4N", "EGOTH-BZJTTT", "EGOTH-C586FJ", "EGOTH-C9JTFT", "EGOTH-CAHTH5", "EGOTH-CAWVLA", "EGOTH-CC7EN9", "EGOTH-CEH8MW", "EGOTH-CET8FZ", "EGOTH-CF6TWB", "EGOTH-CFBEMZ", "EGOTH-CGNUWE", "EGOTH-CHBKWS", "EGOTH-CHTS7C", "EGOTH-CJS9KV", "EGOTH-CKCDJ4", "EGOTH-CN4Z56", "EGOTH-CN6MR6", "EGOTH-CPWJZA", "EGOTH-CUMET2", "EGOTH-CZVMUR", "EGOTH-DATB99", "EGOTH-DCD9L6", "EGOTH-DCS99F", "EGOTH-DDERLE", "EGOTH-DDRN24", "EGOTH-DE6QP7", "EGOTH-DKC4M9", "EGOTH-DNHM4N", "EGOTH-DQALN6", "EGOTH-DTVH84", "EGOTH-DTYQ75", "EGOTH-DUMD3J", "EGOTH-DVAKLJ", "EGOTH-DXW89C", "EGOTH-E7ELKW", "EGOTH-ECJXC9", "EGOTH-EDWXX5", "EGOTH-EGF8Y2", "EGOTH-EMLBRT", "EGOTH-ETAL5V", "EGOTH-ETWKVL", "EGOTH-EVWSFP", "EGOTH-EYEUF6", "EGOTH-F2UMAU", "EGOTH-F4TT8T", "EGOTH-F68LGH", "EGOTH-FAXMK5", "EGOTH-FD4EE5", "EGOTH-FFVJXC", "EGOTH-FK33DC", "EGOTH-FM5HWT", "EGOTH-FMXYAB", "EGOTH-FRWCYU", "EGOTH-FSN2ZN", "EGOTH-FTD6P2", "EGOTH-FU3SRN", "EGOTH-FV2TSC", "EGOTH-FWS99G", "EGOTH-G2L2ED", "EGOTH-G496J8", "EGOTH-G9RZCJ", "EGOTH-GAA4J7", "EGOTH-GAANUT", "EGOTH-GCA5EC", "EGOTH-GD4UP8", "EGOTH-GHN57S", "EGOTH-GR8AZP", "EGOTH-GSJXE2", "EGOTH-GVUJVG", "EGOTH-GWZ52Y", "EGOTH-H7DJ3Y", "EGOTH-HBGM6Z", "EGOTH-HHZLG5", "EGOTH-HJ7NZK", "EGOTH-HJGKVJ", "EGOTH-HJNGED", "EGOTH-HKBV3J", "EGOTH-HLAJWE", "EGOTH-HPHJVP", "EGOTH-HSLXSN", "EGOTH-HTKCRV", "EGOTH-HWG7DE", "EGOTH-HY5JQ9", "EGOTH-HYWZSG", "EGOTH-J23867", "EGOTH-J2Z4XB", "EGOTH-J3KZMN", "EGOTH-J3N6CN", "EGOTH-J8CFB5", "EGOTH-J8D4T8", "EGOTH-JBTW5Z", "EGOTH-JC3VZS", "EGOTH-JDSS3Y", "EGOTH-JENZE4", "EGOTH-JEXXN9", "EGOTH-JHKC4G", "EGOTH-JHMTPC", "EGOTH-JJH7FM", "EGOTH-JJN5CH", "EGOTH-JKH9F8", "EGOTH-JLBQ7B", "EGOTH-JLL5CC", "EGOTH-JMP6P6", "EGOTH-JNTG49", "EGOTH-JP5VJW", "EGOTH-JUTZ2A", "EGOTH-JXQA7V", "EGOTH-JY8R2V", "EGOTH-K6BRJT", "EGOTH-K9BTEM", "EGOTH-KA5DD8", "EGOTH-KE65KF", "EGOTH-KEZSAM", "EGOTH-KF6W6B", "EGOTH-KJ4DJC", "EGOTH-KNERCW", "EGOTH-KPA9HP", "EGOTH-KSC8UQ", "EGOTH-KSFVDA", "EGOTH-KUEBYD", "EGOTH-KV35NS", "EGOTH-KVRYTR", "EGOTH-KZ9HNS", "EGOTH-KZ9S7T", "EGOTH-L636HS", "EGOTH-L96NMS", "EGOTH-LALSYF", "EGOTH-LEX65N", "EGOTH-LF9S58", "EGOTH-LFUGZ6", "EGOTH-LGQ8KU", "EGOTH-LH6DSJ", "EGOTH-LM9A39", "EGOTH-LMASJ6", "EGOTH-LNJ46G", "EGOTH-LPBGLH", "EGOTH-LRQVL4", "EGOTH-LSB8JD", "EGOTH-LUBZY7", "EGOTH-LUY89D", "EGOTH-LWJM5R", "EGOTH-LWVXZ8", "EGOTH-LZKCRC", "EGOTH-M3233N", "EGOTH-M625AH", "EGOTH-M6BU2H", "EGOTH-M94LQ8", "EGOTH-M9965A", "EGOTH-MBBT7Y", "EGOTH-MBGNEW", "EGOTH-MCJQQL", "EGOTH-MDXVNB", "EGOTH-MEYMER", "EGOTH-MG5AUJ", "EGOTH-MKGGAF", "EGOTH-MKJCCD", "EGOTH-ML3W3W", "EGOTH-MQ39GP", "EGOTH-MQAPVM", "EGOTH-MSY4D4", "EGOTH-MTP32P", "EGOTH-MTPN75", "EGOTH-MV63SP", "EGOTH-MXH3KP", "EGOTH-MXKGBY", "EGOTH-MYTKD2", "EGOTH-MZHDPE", "EGOTH-MZZ6ZM", "EGOTH-N6T5UW", "EGOTH-N7CX6H", "EGOTH-NDNHW2", "EGOTH-NEGG7C", "EGOTH-NEGJZ4", "EGOTH-NEWKAY", "EGOTH-NFCE2J", "EGOTH-NFP5VA", "EGOTH-NJ3LBF", "EGOTH-NQ5TYZ", "EGOTH-NQCN56", "EGOTH-NR4L8T", "EGOTH-NSVARU", "EGOTH-NXAACW", "EGOTH-NY7VQE", "EGOTH-P59ARQ", "EGOTH-P687HY", "EGOTH-P8F9F7", "EGOTH-PCX4VE", "EGOTH-PD5Q2Y", "EGOTH-PFNGVF", "EGOTH-PHZLMH", "EGOTH-PK4VHH", "EGOTH-PK7G59", "EGOTH-PM7H5C", "EGOTH-PPSDS8", "EGOTH-PQZ489", "EGOTH-PUB9C4", "EGOTH-PZDXA9", "EGOTH-Q29BPD", "EGOTH-Q2ENUK", "EGOTH-Q324KW", "EGOTH-Q3UX5L", "EGOTH-Q4NFRH", "EGOTH-Q7DABL", "EGOTH-Q7EGUV", "EGOTH-QBJ2BM", "EGOTH-QF3MZL", "EGOTH-QPYAP2", "EGOTH-QQ7AHB", "EGOTH-QSZX64", "EGOTH-QWPR5J", "EGOTH-QYWTAY", "EGOTH-R2X987", "EGOTH-R3WUZA", "EGOTH-R4TPEW", "EGOTH-R6QKJ8", "EGOTH-R6TP89", "EGOTH-RCTXSC", "EGOTH-RGT8QF", "EGOTH-RJMUXB", "EGOTH-RLDK8H", "EGOTH-RRBLXJ", "EGOTH-RRYSZG", "EGOTH-S2JFRY", "EGOTH-S2WMWS", "EGOTH-S6Z7DF", "EGOTH-S8H3UH", "EGOTH-SCYVX5", "EGOTH-SDSDRM", "EGOTH-SE62M3", "EGOTH-SG8WRM", "EGOTH-SGBJKL", "EGOTH-SGXG6H", "EGOTH-SJ7SMJ", "EGOTH-SJ9PU2", "EGOTH-SM6RLH", "EGOTH-SP5RGK", "EGOTH-SUYLDF", "EGOTH-SUZVEM", "EGOTH-SV62GH", "EGOTH-SX9DVK", "EGOTH-SYFJRT", "EGOTH-SYWYDS", "EGOTH-SYZVHZ", "EGOTH-T663MT", "EGOTH-T74YWG", "EGOTH-T8UABR", "EGOTH-T8XCL2", "EGOTH-TB8DPS", "EGOTH-TCTWDX", "EGOTH-TD3UVD", "EGOTH-TE5JRC", "EGOTH-TELXQ4", "EGOTH-TH2DUZ", "EGOTH-TMGCDG", "EGOTH-TNQG3R", "EGOTH-TQM9XZ", "EGOTH-TRU5KX", "EGOTH-TU2RFB", "EGOTH-TV9YU8", "EGOTH-TXFYLZ", "EGOTH-TXVPA4", "EGOTH-TZRDSX", "EGOTH-U2YSE2", "EGOTH-U8ZYSZ", "EGOTH-UADQ4T", "EGOTH-UEZ4B3", "EGOTH-UFRC3J", "EGOTH-UGMUVJ", "EGOTH-ULKEBL", "EGOTH-UN76DL", "EGOTH-UNW4HE", "EGOTH-UPR62D", "EGOTH-UVRPLJ", "EGOTH-UYP8YZ", "EGOTH-V4N6C7", "EGOTH-V75R7P", "EGOTH-V958RZ", "EGOTH-VD98JG", "EGOTH-VDUYTH", "EGOTH-VFZQF5", "EGOTH-VHAS7F", "EGOTH-VHYBC8", "EGOTH-VNPSZR", "EGOTH-VPMJX4", "EGOTH-VPP76T", "EGOTH-VTTQVV", "EGOTH-VW95N5", "EGOTH-VZSS5L", "EGOTH-W3Q2XG", "EGOTH-W4KG8B", "EGOTH-W4X97K", "EGOTH-W8RF8U", "EGOTH-W938TF", "EGOTH-W98HRG", "EGOTH-WAEHAA", "EGOTH-WBBP9T", "EGOTH-WCCDSQ", "EGOTH-WFPSL6", "EGOTH-WH8D6A", "EGOTH-WHCY46", "EGOTH-WJTQC5", "EGOTH-WSSAZW", "EGOTH-WTN2F7", "EGOTH-WUPT69", "EGOTH-WWZXUU", "EGOTH-WZ77U4", "EGOTH-X48FAX", "EGOTH-X6FJVP", "EGOTH-X73MS6", "EGOTH-XDUDVN", "EGOTH-XDYL8L", "EGOTH-XEKGQG", "EGOTH-XEXFKE", "EGOTH-XK8QG8", "EGOTH-XKJ275", "EGOTH-XKJ9T4", "EGOTH-XMRTN8", "EGOTH-XPV6DV", "EGOTH-XQ99YP", "EGOTH-XRWTK3", "EGOTH-XSVY9V", "EGOTH-XWAK4C", "EGOTH-XXQF6Q", "EGOTH-Y2BFPP", "EGOTH-Y59ZJH", "EGOTH-Y7LJAN", "EGOTH-YBERXC", "EGOTH-YD93JU", "EGOTH-YDAG57", "EGOTH-YF4ECF", "EGOTH-YFL877", "EGOTH-YFU7SG", "EGOTH-YG6G9M", "EGOTH-YL42R7", "EGOTH-YMNN3W", "EGOTH-YNW8NC", "EGOTH-YQBMFK", "EGOTH-YREP9X", "EGOTH-YTZNFS", "EGOTH-YVCTHC", "EGOTH-YYXBJ6", "EGOTH-Z2GLTL", "EGOTH-Z4QTJQ", "EGOTH-Z5DHYS", "EGOTH-Z68BEC", "EGOTH-Z6GK89", "EGOTH-ZB382B", "EGOTH-ZB7YGN", "EGOTH-ZDRSHC", "EGOTH-ZFA35K", "EGOTH-ZFV7VD", "EGOTH-ZKDAHZ", "EGOTH-ZLTQ32", "EGOTH-ZPS8QP", "EGOTH-ZQW45E", "EGOTH-ZRQQWV", "EGOTH-ZSBR56"];
+    const EGOTH_CODES_SET = new Set(EGOTH_CODES);
 
     function normalizeKey(txt) {
       return String(txt || "")
@@ -907,7 +887,7 @@
     const resultBox = document.getElementById("resultBox");
     const readerModal = document.getElementById("readerModal");
 
-    let completedSubjects = new Set(JSON.parse(localStorage.getItem("egoth27_y2_completed") || "[]"));
+    let completedSubjects = new Set(JSON.parse(localStorage.getItem("egoth_y2_completed") || "[]"));
     let currentExamKey = "quality_mgmt";
     let activeQuestionType = "all";
     let userAnswers = {};
@@ -917,8 +897,8 @@
     let activeReaderSection = "full";
     let answersHidden = false;
 
-    function getProgressKey(key) { return `egoth27_y2_prog_${key}`; }
-    function getMistakesKey(key) { return `egoth27_y2_mistakes_${key}`; }
+    function getProgressKey(key) { return `egoth_y2_prog_${key}`; }
+    function getMistakesKey(key) { return `egoth_y2_mistakes_${key}`; }
 
     function loadMistakes(key) {
       try {
@@ -952,26 +932,26 @@
     }
 
     function getDeviceId() {
-      let devId = localStorage.getItem("egoth27_y2_device_id");
+      let devId = localStorage.getItem("egoth_y2_device_id");
       if (!devId) {
         devId = "EGOTH-Y2-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
-        localStorage.setItem("egoth27_y2_device_id", devId);
+        localStorage.setItem("egoth_y2_device_id", devId);
       }
       return devId;
     }
 
     async function claimEgoth27CodeOnRtdb(code) {
-      if (!/^EGOTH27-[A-Z0-9]{6}$/.test(code)) return { ok: false, message: "أدخل كوداً صالحاً بصيغة EGOTH27-XXXXXX" };
-      if (!EGOTH27_CODES_SET.has(code)) return { ok: false, message: "هذا الكود غير مدرج ضمن قائمة أكواد إيجوث." };
+      if (!/^EGOTH-[A-Z0-9]{6}$/.test(code)) return { ok: false, message: "أدخل كوداً صالحاً بصيغة EGOTH-XXXXXX" };
+      if (!EGOTH_CODES_SET.has(code)) return { ok: false, message: "هذا الكود غير مدرج ضمن قائمة أكواد إيجوث." };
       const devId = getDeviceId();
-      const localBindKey = `egoth27_bound_${code}`;
+      const localBindKey = `egoth_bound_${code}`;
       const localBoundDev = localStorage.getItem(localBindKey);
       if (localBoundDev && localBoundDev !== devId) {
         return { ok: false, message: "هذا الكود مربوط بجهاز آخر ولا يمكن تشغيله على جهازك." };
       }
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 3500);
-      const url = `${RTDB_URL}/egoth27_codes/${encodeURIComponent(code)}.json`;
+      const url = `${RTDB_URL}/egoth_codes/${encodeURIComponent(code)}.json`;
       try {
         const res = await fetch(url, { signal: controller.signal });
         clearTimeout(timer);
@@ -1005,7 +985,7 @@
       }
     }
 
-    document.getElementById("fillDemoCodeBtn").addEventListener("click", () => { accessCodeInput.value = "EGOTH27-A2B3C4"; authMessage.classList.add("hidden"); });
+    document.getElementById("fillDemoCodeBtn").addEventListener("click", () => { accessCodeInput.value = "EGOTH-252WLL"; authMessage.classList.add("hidden"); });
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1024,7 +1004,7 @@
       switchTab("pdfs");
     });
 
-    const REMOTE_READ_KEY = "egoth27_y2_remote_read";
+    const REMOTE_READ_KEY = "egoth_y2_remote_read";
     function syncRemoteReadButtons(enabled) {
       document.querySelectorAll("#remoteReadBtn, [data-remote-read-toggle]").forEach(btn => {
         btn.classList.toggle("is-active", enabled);
@@ -1409,7 +1389,7 @@
       const pct = gradable.length ? Math.round((correct / gradable.length) * 100) : 0;
 
       completedSubjects.add(currentExamKey);
-      localStorage.setItem("egoth27_y2_completed", JSON.stringify([...completedSubjects]));
+      localStorage.setItem("egoth_y2_completed", JSON.stringify([...completedSubjects]));
       renderPdfCards();
 
       const remainingMistakes = loadMistakes(currentExamKey).size;
