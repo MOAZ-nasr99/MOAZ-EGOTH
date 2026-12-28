@@ -261,13 +261,27 @@
     }
   </style>
 </head>
+
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <g id="egothFallbackLogo">
+        <circle cx="100" cy="100" r="94" fill="#ffffff" stroke="#b91c1c" stroke-width="6" />
+        <circle cx="100" cy="100" r="87" fill="none" stroke="#7f1d1d" stroke-width="2" />
+        <circle cx="100" cy="106" r="46" fill="#b91c1c" />
+        <text x="100" y="116" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="900" font-family="Cairo, sans-serif">EGOTH</text>
+        <text x="100" y="36" text-anchor="middle" fill="#111827" font-size="14" font-weight="900">معهد إيجوث • الفرقة الثانية</text>
+        <text x="100" y="176" text-anchor="middle" fill="#7f1d1d" font-size="13" font-weight="900">2027</text>
+      </g>
+    </defs>
+  </svg>
+
 <body class="antialiased selection:bg-red-600/35 selection:text-white">
   <!-- الشريط العلوي -->
   <header id="topBar" class="hidden sticky top-0 z-30 glass border-b border-red-500/35">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
       <div class="flex items-center gap-3">
         <div class="egoth-emblem w-12 h-12 rounded-full flex items-center justify-center shrink-0 overflow-hidden p-0.5">
-          <img src="cae6a56e-8136-497c-a5dd-0f15d0728c2c.jfif" alt="شعار EGOTH 2027" class="w-full h-full object-cover rounded-full" />
+          <img src="egoth-logo.jpg" alt="شعار EGOTH 2027" class="w-full h-full object-cover rounded-full" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='cae6a56e-8136-497c-a5dd-0f15d0728c2c.jfif';}else{this.outerHTML='<svg viewBox=\'0 0 200 200\' class=\'w-full h-full\'><use href=\'#egothFallbackLogo\' /></svg>';}" />
         </div>
         <div>
           <h1 class="font-extrabold text-sm sm:text-base text-red-200">بوابة إيجوث — الفرقة الثانية (EGOTH)</h1>
@@ -288,7 +302,7 @@
       <div class="glass rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/70">
         <div class="flex flex-col items-center text-center mb-6">
           <div class="egoth-emblem w-32 h-32 rounded-full flex items-center justify-center p-1 mb-4 overflow-hidden">
-            <img src="cae6a56e-8136-497c-a5dd-0f15d0728c2c.jfif" alt="شعار معهد إيجوث — الفرقة الثانية 2027" class="w-full h-full object-cover rounded-full" />
+            <img src="egoth-logo.jpg" alt="شعار معهد إيجوث — الفرقة الثانية 2027" class="w-full h-full object-cover rounded-full" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='cae6a56e-8136-497c-a5dd-0f15d0728c2c.jfif';}else{this.outerHTML='<svg viewBox=\'0 0 200 200\' class=\'w-full h-full\'><use href=\'#egothFallbackLogo\' /></svg>';}" />
           </div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-600/20 text-red-200 border border-red-400/40 mb-3">EGOTH 2027 • Second Year</span>
           <h1 class="text-2xl sm:text-3xl font-black text-white mb-2">بوابة ملخصات وامتحانات إيجوث</h1>
